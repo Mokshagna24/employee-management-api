@@ -29,8 +29,8 @@ Backend_Project/
 ├── requirements.txt     # Project dependencies
 └── README.md
 
-
-🚀 How to Run Locally
+```
+## 🚀 How to Run Locally
 
 1. Create and activate a virtual environment
 
@@ -50,7 +50,7 @@ Backend_Project/
     Open http://127.0.0.1:8000/docs in your browser to test every endpoint interactively with Swagger UI.
 
 
-📌 API Endpoints
+## 📌 API Endpoints
 
 Method	        Endpoint	         Description
 GET	                /	             Health check / welcome message
@@ -60,7 +60,7 @@ GET	            /employees/{emp_id}	 Fetch a single employee by ID (returns 404 
 PUT	            /employees/{emp_id}	 Fully update an employee's details
 DELETE	        /employees/{emp_id}	 Delete an employee by ID
 
-🧠 What I Learned & Doubts I Cleared
+## 🧠 What I Learned & Doubts I Cleared
 
 Since I built this step-by-step while learning backend development, I kept track of the exact questions I had and what I learned from them:
 
