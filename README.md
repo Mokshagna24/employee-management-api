@@ -51,7 +51,7 @@ Backend_Project/
 
 
 ## 📌 API Endpoints
-
+```text
 Method	        Endpoint	         Description
 GET	                /	             Health check / welcome message
 POST	        /employees	         Create a new employee record
@@ -59,7 +59,7 @@ GET	            /employees	         Fetch all employees
 GET	            /employees/{emp_id}	 Fetch a single employee by ID (returns 404 if not found)
 PUT	            /employees/{emp_id}	 Fully update an employee's details
 DELETE	        /employees/{emp_id}	 Delete an employee by ID
-
+```
 ## 🧠 What I Learned & Doubts I Cleared
 
 Since I built this step-by-step while learning backend development, I kept track of the exact questions I had and what I learned from them:
