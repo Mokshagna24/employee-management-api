@@ -65,41 +65,42 @@ DELETE	        /employees/{emp_id}	 Delete an employee by ID
 Since I built this step-by-step while learning backend development, I kept track of the exact questions I had and what I learned from them:
 
 1. What does models.Base.metadata.create_all(bind=engine) actually do?
-This line in main.py acts as the table builder for the database. Without it, employee.db would just be an empty file with no tables.
+    This line in main.py acts as the table builder for the database. Without it, employee.db would just be an empty file with no tables.
 
-models: Points to models.py where the ORM classes (Employee) live.
+    models: Points to models.py where the ORM classes (Employee) live.
 
-Base: The parent class from declarative_base() that registers any inheriting class as a table.
+    Base: The parent class from declarative_base() that registers any inheriting class as a table.
 
-.metadata: A catalog attached to Base that keeps track of every table's schema (table name, columns, data types, primary keys).
+    .metadata: A catalog attached to Base that keeps track of every table's schema (table name, columns, data types, primary keys).
 
-.create_all(bind=engine): Runs CREATE TABLE IF NOT EXISTS ... against the SQLite database connected to engine.
+    .create_all(bind=engine): Runs CREATE TABLE IF NOT EXISTS ... against the SQLite database connected to engine.
 
 Two key takeaways:
 
-It is safe to run on every server restart—existing tables and data are not wiped or recreated.
+    It is safe to run on every server restart—existing tables and data are not wiped or recreated.
 
-It does not alter existing columns. If a new column is added later to models.py, the old employee.db has to be deleted and rebuilt (or updated with a migration tool like Alembic).
+    It does not alter existing columns. If a new column is added later to models.py, the old employee.db has to be deleted and rebuilt (or updated with a migration tool like Alembic).
 
 2. How do get_db() and Depends(get_db) work?
-They create a private, temporary database session for each incoming API request and clean it up automatically once the request finishes:
+    They create a private, temporary database session for each incoming API request and clean it up automatically once the request finishes:
 
 Python
-def get_db():
-    db = SessionLocal()
-    try:
-        yield db
-    finally:
-        db.close()
-When a route has db: Session = Depends(get_db), FastAPI calls get_db() before running the endpoint.
+    def get_db():
+        db = SessionLocal()
+        try:
+            yield db
+        finally:
+            db.close()
+    
+    When a route has db: Session = Depends(get_db), FastAPI calls get_db() before running the endpoint.
 
-yield db pauses get_db() and lends the session to the route so it can run queries.
+    yield db pauses get_db() and lends the session to the route so it can run queries.
 
-finally: db.close() always runs afterward—even if the endpoint crashes with an error—preventing locked databases or leaked connections.
+    finally: db.close() always runs afterward—even if the endpoint crashes with an error—preventing locked databases or leaked connections.
 
-Using one global db = SessionLocal() would risk cross-request collisions and thread-safety errors in SQLite.
+    Using one global db = SessionLocal() would risk cross-request collisions and thread-safety errors in SQLite.
 
 3. Why separate models.py and schemas.py?
-models.py (SQLAlchemy) defines how data is stored in the actual database table.
+    models.py (SQLAlchemy) defines how data is stored in the actual database table.
 
-schemas.py (Pydantic) defines how data is validated when it enters or leaves the API.
+    schemas.py (Pydantic) defines how data is validated when it enters or leaves the API.
